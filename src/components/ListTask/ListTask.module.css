@@ -1,7 +1,8 @@
 .task {
+  box-sizing: border-box;
   display: flex;
   gap: 20px;
-  min-height: 35px;
+  min-height: 30px;
   padding: 5px 25px;
 }
 
@@ -29,6 +30,8 @@
 
 .checkboxWrapper p {
   transition: color 0.3s ease;
+  padding: 3px 0 3px 0;
+  line-height: 20px;
   overflow-wrap: anywhere;
 }
 

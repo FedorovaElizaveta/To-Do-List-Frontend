@@ -1,8 +1,9 @@
 .manageTaskLi {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   position: relative;
-  height: 35px;
+  min-height: 30px;
   padding: 5px 25px;
 }
 
@@ -25,10 +26,6 @@
   transform: translateY(-50%);
 }
 
-.taskStatus:checked + label + .taskText {
-  color: #9b9c9c;
-}
-
 .taskStatus + label::after {
   content: "";
   position: absolute;
@@ -43,20 +40,26 @@
   transition: background-color 0.3s ease;
 }
 
-.taskTextInput {
+.taskStatus:checked + label + .taskTextArea {
+  color: #9b9c9c;
+}
+
+.taskTextArea {
   box-sizing: border-box;
 
   color: #fff;
   font-family: inherit;
   font-size: inherit;
-  min-width: 100px;
-  height: 80%;
+  line-height: 20px;
+  width: 100%;
   padding: 3px 0 3px 0;
   margin-left: 30px;
 
   border: none;
-  box-shadow: #555 0px 1px;
+  box-shadow: #2458ca 0px 1px 0px;
   background-color: transparent;
   outline: none;
-  caret-color: #3478f6;
+  caret-color: #2458ca;
+
+  resize: none;
 }
