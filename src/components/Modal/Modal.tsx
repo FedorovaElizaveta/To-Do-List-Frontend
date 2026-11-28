@@ -10,8 +10,8 @@ interface Props {
 
 const Modal: FC<Props> = ({ isOpen, cancelFn, children }) => {
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isOpen) {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) {
         if (cancelFn) {
           cancelFn();
         }

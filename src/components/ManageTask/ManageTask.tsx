@@ -28,15 +28,17 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
   const listId = searchParams.get("listId");
 
   useEffect((): void => {
-    if (textInputRef.current) {
-      textInputRef.current.focus();
+    const textInput = textInputRef.current;
+
+    if (textInput) {
+      textInput.focus();
     }
   }, []);
 
   const manageTask = (
-    event: FocusEvent<HTMLInputElement> | KeyboardEvent<HTMLInputElement>,
+    e: FocusEvent<HTMLInputElement> | KeyboardEvent<HTMLInputElement>,
   ) => {
-    const userInput = event.currentTarget.value;
+    const userInput = e.currentTarget.value;
 
     if (!listId) throw new Error("List ID is not provided");
 

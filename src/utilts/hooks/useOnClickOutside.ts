@@ -4,14 +4,14 @@ type Event = MouseEvent | TouchEvent;
 
 export const useOnClickOuside = <T extends HTMLDivElement = HTMLDivElement>(
   ref: RefObject<T>,
-  handler: (event: Event) => void,
+  handler: (e: Event) => void,
 ) => {
   useEffect(() => {
-    const listener = (event: Event) => {
+    const listener = (e: Event) => {
       const el = ref?.current;
-      if (!el || el.contains((event?.target as Node) || null)) return;
+      if (!el || el.contains((e?.target as Node) || null)) return;
 
-      handler(event);
+      handler(e);
     };
 
     document.addEventListener("mousedown", listener);

@@ -19,11 +19,11 @@ const ListModalWindow: FC<Props> = ({ cancelFn, listName, action }) => {
     (list) => list.id === listId,
   );
 
-  const manageData = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const manageData = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-    const title: string = event.target["listTitle"].value.trim();
-    const color: string = event.target["color"].value;
+    const title: string = e.target["listTitle"].value.trim();
+    const color: string = e.target["color"].value;
 
     const themeColor = color ? color : list ? list.themeColor : "blue";
 
@@ -48,7 +48,7 @@ const ListModalWindow: FC<Props> = ({ cancelFn, listName, action }) => {
       }
     }
 
-    event.target.reset();
+    e.target.reset();
     cancelFn();
   };
 

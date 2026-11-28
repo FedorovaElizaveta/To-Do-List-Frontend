@@ -28,8 +28,8 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
 
   const [contextMenu, setContextMenu] = useState(initialContextMenu);
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    event.preventDefault();
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
 
     if (!listId) throw new Error("List ID is not provided");
 
@@ -44,11 +44,11 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
     setIsAdding(false);
   };
 
-  const handleContextMenu = (event: MouseEvent<HTMLElement>) => {
-    event.preventDefault();
+  const handleContextMenu = (e: MouseEvent<HTMLElement>) => {
+    e.preventDefault();
     setFocus(true);
 
-    const { pageX, pageY } = event;
+    const { pageX, pageY } = e;
     setContextMenu({ show: true, x: pageX, y: pageY });
   };
 
