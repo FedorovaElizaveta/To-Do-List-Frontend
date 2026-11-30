@@ -2,8 +2,8 @@ import { useEffect, type RefObject } from "react";
 
 type Event = MouseEvent | TouchEvent;
 
-export const useOnClickOuside = <T extends HTMLDivElement = HTMLDivElement>(
-  ref: RefObject<T>,
+export const useOnClickOuside = <T extends HTMLElement = HTMLElement>(
+  ref: RefObject<T | null>,
   handler: (e: Event) => void,
 ) => {
   useEffect(() => {

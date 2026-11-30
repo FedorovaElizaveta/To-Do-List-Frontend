@@ -1,16 +1,11 @@
 import "../../App.css";
 import styles from "./ManageTask.module.css";
 import { useSearchParams } from "react-router-dom";
-import {
-  useRef,
-  useLayoutEffect,
-  type FocusEvent,
-  type FC,
-  type KeyboardEvent,
-} from "react";
+import { useRef, useLayoutEffect, type FC } from "react";
 import { useListStore } from "../../zustand/store";
 import type { Task } from "../../types";
 import clsx from "clsx";
+import { useOnClickOuside } from "../../utilts/hooks/useOnClickOutside";
 
 interface Props {
   cancelInput(): void;
@@ -27,16 +22,17 @@ const adjustTextAreaHeight = (input: HTMLTextAreaElement | null) => {
 };
 
 const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
-  const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const addTask = useListStore((state) => state.addTask);
   const updateTask = useListStore((state) => state.updateTask);
   const deleteTask = useListStore((state) => state.deleteTask);
+  const liRef = useRef<HTMLLIElement>(null);
+  const checkboxInputRef = useRef<HTMLInputElement>(null);
+  const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const [searchParams] = useSearchParams();
   const listId = searchParams.get("listId");
 
   useLayoutEffect((): void => {
     const textArea = textAreaRef.current;
-
     if (!textArea) return;
 
     textArea.focus();
@@ -44,10 +40,9 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
     textArea.setSelectionRange(textArea.value.length, textArea.value.length);
   }, []);
 
-  const manageTask = (
-    e: FocusEvent<HTMLTextAreaElement> | KeyboardEvent<HTMLTextAreaElement>,
-  ) => {
-    const userInput = e.currentTarget.value;
+  const manageTask = () => {
+    const taskStatus = checkboxInputRef.current?.checked ?? false;
+    const userInput = textAreaRef.current?.value ?? "";
 
     if (!listId) throw new Error("List ID is not provided");
 
@@ -58,7 +53,7 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
           return;
         }
 
-        addTask(listId, { text: userInput });
+        addTask(listId, { text: userInput, completed: taskStatus });
         break;
       case "updateTask":
         if (!task?.id) throw new Error("Task ID is not provided");
@@ -75,25 +70,42 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
     cancelInput();
   };
 
+  const handleStatusChange = () => {
+    const checkboxInput = checkboxInputRef.current?.checked ?? false;
+
+    if (!task?.id) throw new Error("Task ID is not provided");
+
+    if (!listId) throw new Error("List ID is not provided");
+
+    updateTask(task.id, listId, { completed: checkboxInput });
+  };
+
+  useOnClickOuside(liRef, manageTask);
+
   return (
-    <li className={styles.manageTaskLi}>
+    <li
+      ref={liRef}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") manageTask();
+      }}
+      className={styles.manageTaskLi}
+    >
       <input
+        ref={checkboxInputRef}
         type="checkbox"
-        id="manageTask"
-        className={clsx(styles.taskStatus, `${themeColor}TaskStatus`)}
+        id="taskStatus"
+        name="taskStatus"
         checked={task && task.completed}
+        onChange={handleStatusChange}
         readOnly
+        className={clsx(styles.taskStatus, `${themeColor}TaskStatus`)}
       />
-      <label htmlFor="manageTask"></label>
+      <label htmlFor="taskStatus"></label>
 
       <textarea
         ref={textAreaRef}
-        name="newTask"
+        name="taskText"
         rows={1}
-        onBlur={manageTask}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") manageTask(e);
-        }}
         onChange={(e) => {
           adjustTextAreaHeight(e.currentTarget);
         }}
