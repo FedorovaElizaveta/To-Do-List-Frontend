@@ -38,4 +38,5 @@ export interface Task {
   listId: string;
   text: string;
   completed: boolean;
+  createdAt: string;
 }
