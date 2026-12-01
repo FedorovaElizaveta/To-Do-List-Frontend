@@ -16,19 +16,11 @@ const SelectedList = () => {
   const completed = list?.tasks.filter((task) => task.completed);
   const [isAdding, setIsAdding] = useState(false);
 
-  const uncompletedTasks = list?.tasks
-    .filter((task) => !task.completed)
-    .sort(
-      (a, b) =>
-        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-    );
-
-  const completedTasks = list?.tasks
-    .filter((task) => task.completed)
-    .sort(
-      (a, b) =>
-        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-    );
+  const sortedTasks = list?.tasks.sort(
+    (x, y) =>
+      (x.completed === y.completed ? 0 : x.completed ? 1 : -1) ||
+      new Date(x.createdAt).getTime() - new Date(y.createdAt).getTime(),
+  );
 
   const closeInput = () => {
     setIsAdding(false);
@@ -56,14 +48,7 @@ const SelectedList = () => {
           </div>
           {list.tasks.length !== 0 ? (
             <ul>
-              {uncompletedTasks?.map((task) => (
-                <ListTask
-                  task={task}
-                  key={task.id}
-                  themeColor={list.themeColor}
-                />
-              ))}
-              {completedTasks?.map((task) => (
+              {sortedTasks?.map((task) => (
                 <ListTask
                   task={task}
                   key={task.id}

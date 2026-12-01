@@ -1,7 +1,7 @@
 import "../../App.css";
 import styles from "./ManageTask.module.css";
 import { useSearchParams } from "react-router-dom";
-import { useRef, useLayoutEffect, type FC } from "react";
+import { useRef, useLayoutEffect, type FC, useState } from "react";
 import { useListStore } from "../../zustand/store";
 import type { Task } from "../../types";
 import clsx from "clsx";
@@ -28,6 +28,7 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
   const liRef = useRef<HTMLLIElement>(null);
   const checkboxInputRef = useRef<HTMLInputElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
+  const [taskStatus, setTaskStatus] = useState(task?.completed ?? false);
   const [searchParams] = useSearchParams();
   const listId = searchParams.get("listId");
 
@@ -41,7 +42,6 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
   }, []);
 
   const manageTask = () => {
-    const taskStatus = checkboxInputRef.current?.checked ?? false;
     const userInput = textAreaRef.current?.value ?? "";
 
     if (!listId) throw new Error("List ID is not provided");
@@ -60,7 +60,7 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
 
         if (!userInput) deleteTask(task.id, listId);
 
-        updateTask(task.id, listId, { text: userInput });
+        updateTask(task.id, listId, { text: userInput, completed: taskStatus });
         break;
 
       default:
@@ -68,16 +68,6 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
     }
 
     cancelInput();
-  };
-
-  const handleStatusChange = () => {
-    const checkboxInput = checkboxInputRef.current?.checked ?? false;
-
-    if (!task?.id) throw new Error("Task ID is not provided");
-
-    if (!listId) throw new Error("List ID is not provided");
-
-    updateTask(task.id, listId, { completed: checkboxInput });
   };
 
   useOnClickOuside(liRef, manageTask);
@@ -95,8 +85,10 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
         type="checkbox"
         id="taskStatus"
         name="taskStatus"
-        checked={task && task.completed}
-        onChange={handleStatusChange}
+        checked={taskStatus}
+        onChange={() => {
+          setTaskStatus(checkboxInputRef.current?.checked ?? false);
+        }}
         readOnly
         className={clsx(styles.taskStatus, `${themeColor}TaskStatus`)}
       />
