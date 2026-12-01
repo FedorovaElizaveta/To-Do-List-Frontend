@@ -41,7 +41,7 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
     textArea.setSelectionRange(textArea.value.length, textArea.value.length);
   }, []);
 
-  const manageTask = () => {
+  const manageTask = async () => {
     const userInput = textAreaRef.current?.value ?? "";
 
     if (!listId) throw new Error("List ID is not provided");
@@ -60,7 +60,10 @@ const ManageTask: FC<Props> = ({ cancelInput, action, task, themeColor }) => {
 
         if (!userInput) deleteTask(task.id, listId);
 
-        updateTask(task.id, listId, { text: userInput, completed: taskStatus });
+        await updateTask(task.id, listId, {
+          text: userInput,
+          completed: taskStatus,
+        });
         break;
 
       default:

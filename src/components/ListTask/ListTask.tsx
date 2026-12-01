@@ -19,6 +19,7 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
   const listId = searchParams.get("listId");
   const [isAdding, setIsAdding] = useState(false);
   const [focus, setFocus] = useState(false);
+  const [taskStatus, setTaskStatus] = useState(task.completed);
 
   const initialContextMenu = {
     show: false,
@@ -29,11 +30,13 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
   const [contextMenu, setContextMenu] = useState(initialContextMenu);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault();
+    const status = e.currentTarget.checked;
+
+    setTaskStatus(status);
 
     if (!listId) throw new Error("List ID is not provided");
 
-    updateTask(task.id, listId, { completed: !task.completed });
+    updateTask(task.id, listId, { completed: status });
   };
 
   const openInput = () => {
@@ -68,7 +71,7 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
             <input
               type="checkbox"
               id={task.id}
-              checked={task.completed}
+              checked={taskStatus}
               onChange={handleChange}
               className={`${themeColor}TaskStatus`}
             />
