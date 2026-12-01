@@ -6,7 +6,7 @@ import ListTask from "../ListTask/ListTask.tsx";
 import { useSearchParams } from "react-router-dom";
 import plusIcon from "../../images/plus-icon.png";
 import ManageTask from "../ManageTask/ManageTask.tsx";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 const SelectedList = () => {
   const lists = useListStore((state) => state.lists);
@@ -16,11 +16,21 @@ const SelectedList = () => {
   const completed = list?.tasks.filter((task) => task.completed);
   const [isAdding, setIsAdding] = useState(false);
 
-  const sortedTasks = list?.tasks.sort(
-    (x, y) =>
-      (x.completed === y.completed ? 0 : x.completed ? 1 : -1) ||
-      new Date(x.createdAt).getTime() - new Date(y.createdAt).getTime(),
-  );
+  const sortedTasks = useMemo(() => {
+    if (!list) return [];
+
+    return list.tasks
+      .map((task) => ({
+        task,
+        createdAt: new Date(task.createdAt).getTime(),
+      }))
+      .sort(
+        (a, b) =>
+          Number(a.task.completed) - Number(b.task.completed) ||
+          a.createdAt - b.createdAt,
+      )
+      .map(({ task }) => task);
+  }, [list]);
 
   const closeInput = () => {
     setIsAdding(false);

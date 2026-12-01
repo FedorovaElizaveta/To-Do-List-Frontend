@@ -18,12 +18,9 @@ interface Props {
 
 const ListInfo: FC<Props> = ({ list }) => {
   const deleteList = useListStore((state) => state.deleteList);
-
   const [searchParams, setSearchParams] = useSearchParams();
   const listId = searchParams.get("listId");
-
   const isSelected = list.id === listId;
-
   const [open, setOpen] = useState(false);
 
   const handleClose = () => {
