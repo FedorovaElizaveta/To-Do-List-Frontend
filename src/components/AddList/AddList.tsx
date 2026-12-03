@@ -21,8 +21,8 @@ const AddList = () => {
         <img src={plusIcon} alt="add list icon" width={20} />
       </button>
 
-      <Modal isOpen={open} cancelFn={handleClose}>
-        <ListModalWindow cancelFn={handleClose} action="addList" />
+      <Modal open={open} cancelFn={handleClose}>
+        <ListModalWindow open={open} cancelFn={handleClose} action="addList" />
       </Modal>
     </div>
   );

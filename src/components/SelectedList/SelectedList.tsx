@@ -1,4 +1,3 @@
-import "../../App.css";
 import styles from "./SelectedList.module.css";
 import { useListStore } from "../../zustand/store.ts";
 import clsx from "clsx";

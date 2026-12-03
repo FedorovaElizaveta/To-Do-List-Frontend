@@ -1,4 +1,3 @@
-import "../../App.css";
 import styles from "./ListTask.module.css";
 import type { Task } from "../../types";
 import { useListStore } from "../../zustand/store";

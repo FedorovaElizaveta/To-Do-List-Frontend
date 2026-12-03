@@ -1,4 +1,3 @@
-import "../../App.css";
 import styles from "./ManageTask.module.css";
 import { useSearchParams } from "react-router-dom";
 import { useRef, useLayoutEffect, type FC, useState } from "react";

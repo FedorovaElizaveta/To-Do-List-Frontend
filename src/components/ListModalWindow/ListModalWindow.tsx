@@ -1,16 +1,17 @@
-import "../../App.css";
 import styles from "./ListModalWindow.module.css";
 import { useListStore } from "../../zustand/store.ts";
 import { useSearchParams } from "react-router-dom";
 import type { FC, SubmitEvent } from "react";
+import clsx from "clsx";
 
 interface Props {
+  open: boolean;
   cancelFn(): void;
   listName?: string;
   action: "addList" | "updateList";
 }
 
-const ListModalWindow: FC<Props> = ({ cancelFn, listName, action }) => {
+const ListModalWindow: FC<Props> = ({ open, cancelFn, listName, action }) => {
   const createList = useListStore((state) => state.createList);
   const updateList = useListStore((state) => state.updateList);
   const [searchParams] = useSearchParams();
@@ -53,7 +54,8 @@ const ListModalWindow: FC<Props> = ({ cancelFn, listName, action }) => {
   };
 
   return (
-    <div className={styles.modal}>
+    <div className={clsx(styles.modal, open ? styles.open : styles.close)}>
+      {/*  <div className={clsx(open ? (styles.modal, styles.open) : styles.close)}> */}
       <h2 className={styles.modalTitle}>
         {action === "addList" ? (
           "New List"

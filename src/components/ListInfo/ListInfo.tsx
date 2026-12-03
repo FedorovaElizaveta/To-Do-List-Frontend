@@ -1,4 +1,3 @@
-import "../../App.css";
 import styles from "./ListInfo.module.css";
 import listImg from "../../images/list.png";
 import type { List } from "../../types";
@@ -71,8 +70,9 @@ const ListInfo: FC<Props> = ({ list }) => {
         </div>
       </div>
 
-      <Modal isOpen={open} cancelFn={handleClose}>
+      <Modal open={open} cancelFn={handleClose}>
         <ListModalWindow
+          open={open}
           cancelFn={handleClose}
           listName={list.title}
           action="updateList"

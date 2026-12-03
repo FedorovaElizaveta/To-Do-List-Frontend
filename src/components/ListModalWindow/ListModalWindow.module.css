@@ -1,22 +1,37 @@
-.disable {
-  display: none;
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
-.modalWrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
+@keyframes fadeOut {
+  100% {
+    opacity: 0;
+  }
+  0% {
+    opacity: 1;
+  }
+}
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+@keyframes slideDown {
+  0% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
 
-  background-color: rgba(0, 0, 0, 0.5);
-  color: #dddddd;
-  width: 100vw;
-  height: 100vh;
-
-  z-index: 999;
+@keyframes slideUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-20%);
+  }
 }
 
 .modal {
@@ -27,6 +42,18 @@
   background-color: #1e1e1e;
   border: #4a4a4a 1px solid;
   border-radius: 30px;
+}
+
+.open {
+  animation:
+    slideDown 500ms forwards,
+    fadeIn 500ms forwards;
+}
+
+.close {
+  animation:
+    slideUp 500ms forwards,
+    fadeOut 500ms forwards;
 }
 
 .modalTitle {

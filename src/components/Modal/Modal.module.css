@@ -1,8 +1,22 @@
-.disable {
-  display: none;
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
-.modalWrapper {
+@keyframes fadeOut {
+  100% {
+    opacity: 0;
+  }
+  0% {
+    opacity: 1;
+  }
+}
+
+.modalBackdrop {
   position: fixed;
   top: 0;
   left: 0;
@@ -17,4 +31,17 @@
   height: 100vh;
 
   z-index: 999;
+}
+
+.open {
+  animation: fadeIn 500ms forwards;
+}
+
+.close {
+  /* opacity: 0; */
+  animation: fadeOut 500ms forwards;
+}
+
+.disable {
+  display: none;
 }
