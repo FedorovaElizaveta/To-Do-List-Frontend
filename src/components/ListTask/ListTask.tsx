@@ -74,7 +74,10 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
               onChange={handleChange}
               className={`${themeColor}TaskStatus`}
             />
-            <label htmlFor={task.id}></label>
+            <label
+              htmlFor={task.id}
+              className={clsx(taskStatus ? styles.popIn : styles.popOut)}
+            ></label>
 
             <p onClick={openInput}>{task.text}</p>
           </div>

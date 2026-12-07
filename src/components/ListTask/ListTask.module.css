@@ -1,3 +1,25 @@
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes popOut {
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 .task {
   box-sizing: border-box;
   display: flex;
@@ -35,6 +57,10 @@
   overflow-wrap: anywhere;
 }
 
+.checkboxWrapper input:checked + label + p {
+  color: #9b9c9c;
+}
+
 .checkboxWrapper label::before {
   content: "";
   position: absolute;
@@ -48,10 +74,6 @@
   transform: translateY(-50%);
 }
 
-.checkboxWrapper input:checked + label + p {
-  color: #9b9c9c;
-}
-
 .checkboxWrapper label::after {
   content: "";
   position: absolute;
@@ -62,52 +84,18 @@
   background-color: #9b9c9c;
   border-radius: 50%;
   transform: translate(-50%, -50%);
+}
+
+.checkboxWrapper label.popIn::after {
+  animation: popIn 500ms both;
+}
+
+.checkboxWrapper label.popOut::after {
+  animation: popOut 500ms both;
+}
+
+.checkboxWrapper label.disabled::after {
   background-color: transparent;
-  transition: background-color 0.3s ease;
-}
-
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.dropbtn {
-  background-color: transparent;
-}
-
-.dropdownContent {
-  display: none;
-  position: fixed;
-
-  background-color: #141414;
-  border: #5c5c5c 1px solid;
-  border-radius: 15px;
-  padding: 10px;
-
-  min-width: 100px;
-  z-index: 1;
-}
-
-.dropdownContent button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px;
-
-  color: #e4e4e4;
-  background-color: transparent;
-  border-radius: 10px;
-
-  transition: background-color 0.3s ease;
-}
-
-.dropdownContent button:hover {
-  background-color: #2f62b3;
-}
-
-.dropdown:hover .dropdownContent {
-  display: block;
 }
 
 .selected {

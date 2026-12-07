@@ -55,7 +55,6 @@ const ListModalWindow: FC<Props> = ({ open, cancelFn, listName, action }) => {
 
   return (
     <div className={clsx(styles.modal, open ? styles.open : styles.close)}>
-      {/*  <div className={clsx(open ? (styles.modal, styles.open) : styles.close)}> */}
       <h2 className={styles.modalTitle}>
         {action === "addList" ? (
           "New List"
