@@ -27,10 +27,12 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
   };
 
   const [contextMenu, setContextMenu] = useState(initialContextMenu);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const status = e.currentTarget.checked;
 
+    setHasInteracted(true);
     setTaskStatus(status);
 
     if (!listId) throw new Error("List ID is not provided");
@@ -76,7 +78,13 @@ const ListTask: FC<Props> = ({ task, themeColor }) => {
             />
             <label
               htmlFor={task.id}
-              className={clsx(taskStatus ? styles.popIn : styles.popOut)}
+              className={clsx(
+                hasInteracted
+                  ? taskStatus
+                    ? styles.popIn
+                    : styles.popOut
+                  : !taskStatus && styles.disabled,
+              )}
             ></label>
 
             <p onClick={openInput}>{task.text}</p>
